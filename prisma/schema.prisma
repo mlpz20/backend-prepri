@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid()) @map("id") @db.Char(36)
+  email     String   @unique @map("email") @db.VarChar(255)
+  passwordHash String @map("password_hash") @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  products Product[]
+
+  @@map("users")
+}
+
+model Product {
+  id          String   @id @default(uuid()) @map("id") @db.Char(36)
+  name        String   @map("name") @db.VarChar(255)
+  sku         String   @unique @map("sku") @db.VarChar(255)
+  description String?  @map("description") @db.Text
+  price       Decimal  @map("price") @db.Decimal(10, 2)
+  stock       Int      @default(0) @map("stock")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  userId      String   @map("user_id") @db.Char(36)
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("products")
+}
