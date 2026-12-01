@@ -1,24 +1,18 @@
-# Dependencias
 node_modules/
-
-# Entorno
+dist/
+build/
 .env
 .env.local
 .env.*.local
-
-# Build
-dist/
-build/
-.tsbuildinfo
-
-# Pruebas
-coverage/
 *.log
-
-# IDE
-.vscode/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.coverage/
+coverage/
 .idea/
-
-# Sistema operativo
+.vscode/
+*.swp
+*.swo
 .DS_Store
-Thumbs.db
+tsconfig.tsbuildinfo
